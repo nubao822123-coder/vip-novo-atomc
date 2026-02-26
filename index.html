@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIP — Novo atomic</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080B12;
+  --p1: #0C101A;
+  --p2: #111520;
+  --p3: #161B28;
+  --or: #FF7A00;
+  --or2: #FFAC00;
+  --cyan: #00E5FF;
+  --green: #3DFF8F;
+  --purple: #BF5FFF;
+  --silver: #C8CDD8;
+  --gold: #FFD060;
+  --dia: #5EFCFF;
+  --mvp: #D47AFF;
+  --txt: #CDD5E0;
+  --dim: #7A8499;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--txt);font-family:'Space Grotesk',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+/* BG FX */
+body::before{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 900px 500px at 50% -100px, rgba(255,122,0,.10), transparent),
+    radial-gradient(ellipse 600px 400px at 90% 80%, rgba(0,229,255,.05), transparent);
+  pointer-events:none;z-index:0;
+}
+.scanlines{
+  position:fixed;inset:0;pointer-events:none;z-index:1;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.06) 2px,rgba(0,0,0,.06) 4px);
+}
+.wrap{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:0 20px;}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(8,11,18,.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,122,0,.12);
+  padding:14px 0;
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#fff;
+  text-decoration:none;
+}
+.nav-logo-icon{
+  width:36px;height:36px;border-radius:6px;
+  background:linear-gradient(135deg,var(--or),var(--or2));
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+  box-shadow:0 0 16px rgba(255,122,0,.4);
+}
+.nav-pill{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(61,255,143,.08);
+  border:1px solid rgba(61,255,143,.25);
+  border-radius:20px;padding:5px 14px;
+  font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--green);
+}
+.pill-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 1.4s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+
+/* ── HERO ── */
+.hero{text-align:center;padding:72px 20px 52px;}
+.hero-tag{
+  display:inline-block;
+  border:1px solid rgba(255,122,0,.35);
+  background:rgba(255,122,0,.07);
+  color:var(--or);
+  padding:5px 18px;border-radius:20px;
+  font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:3px;
+  margin-bottom:22px;
+}
+.hero h1{
+  font-family:'Syne',sans-serif;font-size:clamp(2.4rem,7vw,5rem);font-weight:800;
+  line-height:1;letter-spacing:-2px;
+  background:linear-gradient(135deg,#fff 20%,var(--or) 60%,var(--or2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:16px;
+}
+.hero-sub{font-size:17px;color:var(--dim);max-width:520px;margin:0 auto 32px;line-height:1.7;}
+.hero-badges{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.h-badge{
+  display:flex;align-items:center;gap:7px;
+  background:var(--p2);border:1px solid rgba(255,255,255,.07);
+  border-radius:6px;padding:8px 16px;font-size:13px;
+}
+
+/* ── PLANS ── */
+.plans{padding:0 0 60px;}
+.sec-title{
+  font-family:'Syne',sans-serif;font-size:28px;font-weight:800;
+  color:#fff;margin-bottom:8px;
+}
+.sec-sub{font-size:14px;color:var(--dim);margin-bottom:32px;}
+
+.plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;}
+
+.plan{
+  background:var(--p1);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:10px;padding:26px 20px;
+  position:relative;overflow:hidden;
+  cursor:pointer;
+  transition:transform .35s cubic-bezier(.175,.885,.32,1.275),border-color .25s,box-shadow .25s;
+}
+.plan::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--pc);box-shadow:0 0 14px var(--pc);
+}
+.plan:hover,.plan.sel{
+  transform:translateY(-8px);
+  border-color:var(--pc);
+  box-shadow:0 28px 52px rgba(0,0,0,.5),0 0 36px rgba(var(--pcr),.14);
+}
+.plan-hot{
+  position:absolute;top:14px;right:14px;
+  background:var(--pc);color:#000;
+  font-size:9px;font-weight:700;font-family:'Share Tech Mono',monospace;
+  letter-spacing:1px;padding:3px 8px;border-radius:2px;
+}
+.plan-ico{
+  width:50px;height:50px;border-radius:7px;
+  background:rgba(var(--pcr),.12);border:1px solid rgba(var(--pcr),.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:14px;
+}
+.plan-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--pc);letter-spacing:.5px;margin-bottom:2px;}
+.plan-dur{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:2px;margin-bottom:14px;}
+.plan-price{font-family:'Share Tech Mono',monospace;font-size:28px;font-weight:700;color:#fff;margin-bottom:18px;}
+.plan-price small{font-size:13px;color:var(--dim);}
+.perks{list-style:none;}
+.perks li{
+  font-size:13px;color:rgba(255,255,255,.65);padding:4px 0;
+  display:flex;gap:8px;align-items:flex-start;
+}
+.perks li::before{content:'›';color:var(--pc);font-weight:700;flex-shrink:0;margin-top:1px;}
+
+/* plan colors */
+.plan.s{--pc:var(--silver);--pcr:200,205,216;}
+.plan.g{--pc:var(--gold);  --pcr:255,208,96;}
+.plan.d{--pc:var(--dia);   --pcr:94,252,255;}
+.plan.m{--pc:var(--mvp);   --pcr:212,122,255;}
+
+.plans-cta{text-align:center;margin-top:32px;}
+.btn-main{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 36px;
+  background:linear-gradient(135deg,var(--or),var(--or2));
+  color:#000;border:none;border-radius:6px;
+  font-family:'Syne',sans-serif;font-size:15px;font-weight:800;
+  cursor:pointer;transition:all .25s;text-decoration:none;
+}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(255,122,0,.45);}
+
+/* ── CHECKOUT ── */
+#checkout{
+  display:none;padding:0 0 80px;
+  animation:fadeUp .4s ease;
+}
+#checkout.show{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+.co-layout{display:grid;grid-template-columns:1fr 360px;gap:20px;}
+@media(max-width:780px){.co-layout{grid-template-columns:1fr;}}
+
+.box{background:var(--p1);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:26px;}
+.box-h{
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;color:var(--or);
+  margin-bottom:20px;display:flex;align-items:center;gap:8px;
+}
+.box-h::before{content:'';display:block;width:3px;height:15px;background:var(--or);border-radius:2px;}
+
+.fl{display:block;font-size:11px;letter-spacing:2px;color:var(--dim);margin-bottom:6px;}
+.fi{
+  width:100%;background:var(--p3);border:1px solid rgba(255,255,255,.08);
+  color:#fff;padding:11px 14px;border-radius:5px;
+  font-family:'Space Grotesk',sans-serif;font-size:15px;
+  outline:none;transition:border-color .2s;margin-bottom:14px;
+}
+.fi:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(255,122,0,.12);}
+.fi-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+.pm-tabs{display:flex;gap:8px;margin-bottom:20px;}
+.pm-tab{
+  flex:1;padding:10px 6px;
+  background:var(--p3);border:1px solid rgba(255,255,255,.07);
+  color:var(--dim);border-radius:5px;cursor:pointer;
+  font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;
+  transition:all .2s;
+}
+.pm-tab.on,.pm-tab:hover{border-color:var(--or);color:var(--or);background:rgba(255,122,0,.08);}
+
+.pix-block,.card-block,.boleto-block{display:none;}
+.pix-block.v,.card-block.v,.boleto-block.v{display:block;}
+
+/* PIX */
+.pix-box{
+  background:var(--p2);border:1px solid rgba(0,229,255,.18);
+  border-radius:7px;padding:20px;text-align:center;margin-bottom:14px;
+}
+.pix-box-lbl{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--dim);margin-bottom:14px;}
+.qr-svg{width:120px;height:120px;margin:0 auto 12px;}
+.pix-code{
+  font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--cyan);
+  word-break:break-all;text-align:left;
+  background:rgba(0,229,255,.05);border:1px solid rgba(0,229,255,.12);
+  border-radius:4px;padding:10px;margin-bottom:12px;
+}
+.btn-copy{
+  width:100%;padding:11px;
+  background:rgba(0,229,255,.09);border:1px solid var(--cyan);
+  color:var(--cyan);border-radius:5px;cursor:pointer;
+  font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:2px;
+  transition:all .2s;margin-bottom:10px;
+}
+.btn-copy:hover{background:rgba(0,229,255,.18);}
+.btn-pix-confirm{
+  width:100%;padding:14px;
+  background:linear-gradient(135deg,var(--green),#00B860);
+  color:#000;border:none;border-radius:5px;cursor:pointer;
+  font-family:'Syne',sans-serif;font-size:14px;font-weight:800;letter-spacing:1px;
+  transition:all .2s;
+}
+.btn-pix-confirm:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(61,255,143,.35);}
+.pix-note{font-size:11px;color:var(--dim);text-align:center;margin-bottom:12px;}
+
+/* SUMMARY */
+.sum-plan{
+  border-radius:7px;padding:16px;margin-bottom:18px;
+  background:rgba(var(--spcr,255,122,0),.07);
+  border:1px solid rgba(var(--spcr,255,122,0),.25);
+}
+.sum-plan-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-bottom:4px;}
+.sum-plan-dur{font-size:12px;color:var(--dim);}
+.sum-plan-price{font-family:'Share Tech Mono',monospace;font-size:30px;font-weight:700;color:#fff;margin-top:10px;}
+.sum-line{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-bottom:8px;}
+.sum-total{display:flex;justify-content:space-between;font-size:16px;font-weight:700;color:#fff;}
+.divhr{height:1px;background:rgba(255,255,255,.06);margin:16px 0;}
+
+.auto-badge{
+  background:rgba(61,255,143,.08);border:1px solid rgba(61,255,143,.22);
+  border-radius:5px;padding:11px 14px;margin-bottom:16px;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--green);
+  display:flex;align-items:center;gap:8px;
+}
+
+/* ── SUCCESS ── */
+#success{display:none;text-align:center;padding:80px 20px;animation:fadeUp .5s ease;}
+#success.show{display:block;}
+.suc-ring{
+  width:110px;height:110px;border-radius:50%;
+  border:2px solid var(--green);
+  background:rgba(61,255,143,.08);
+  display:flex;align-items:center;justify-content:center;font-size:50px;
+  margin:0 auto 24px;animation:ring 2s infinite;
+}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(61,255,143,.5);}50%{box-shadow:0 0 0 22px rgba(61,255,143,0);}}
+.suc-h{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--green);margin-bottom:12px;}
+.suc-p{font-size:15px;color:var(--dim);max-width:420px;margin:0 auto 28px;line-height:1.7;}
+
+.suc-card{
+  display:inline-block;background:var(--p1);
+  border:1px solid rgba(255,255,255,.09);border-radius:10px;
+  padding:20px 36px;margin-bottom:20px;min-width:300px;
+}
+.suc-rank{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:6px;}
+.suc-nick{font-family:'Share Tech Mono',monospace;font-size:16px;color:var(--dim);}
+
+.cmd-box{
+  display:inline-block;
+  background:var(--p2);border:1px solid rgba(255,122,0,.18);
+  border-radius:5px;padding:14px 22px;margin-bottom:24px;
+  font-family:'Share Tech Mono',monospace;font-size:14px;
+}
+.cmd-box span{color:var(--or);}
+
+.prog{width:320px;height:3px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;margin:0 auto 10px;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--or));animation:grow 3s ease forwards;}
+@keyframes grow{from{width:0}to{width:100%}}
+.act-lbl{font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--dim);margin-bottom:30px;}
+
+.btn-outline{
+  padding:12px 32px;background:transparent;
+  border:1px solid var(--or);color:var(--or);border-radius:5px;cursor:pointer;
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;
+  transition:all .2s;
+}
+.btn-outline:hover{background:rgba(255,122,0,.1);}
+
+/* ── FEATURES ── */
+.features{padding:20px 0 70px;}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+.feat{
+  background:var(--p1);border:1px solid rgba(255,255,255,.06);
+  border-radius:8px;padding:20px;
+}
+.feat-icon{font-size:26px;margin-bottom:10px;}
+.feat-title{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:#fff;margin-bottom:6px;}
+.feat-desc{font-size:13px;color:var(--dim);line-height:1.6;}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid rgba(255,255,255,.06);
+  padding:24px 0;text-align:center;
+  font-size:12px;color:var(--dim);font-family:'Share Tech Mono',monospace;
+}
+
+/* stripe */
+.stripe{
+  background:rgba(255,122,0,.07);border:1px solid rgba(255,122,0,.18);
+  border-radius:5px;padding:12px 16px;font-size:13px;color:rgba(255,255,255,.6);
+  margin-bottom:20px;display:flex;align-items:center;gap:10px;
+}
+
+@media(max-width:600px){
+  .hero h1{font-size:2.4rem;}
+  .plans-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:440px){
+  .plans-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="scanlines"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="wrap">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">🎮</div>
+        SandboxVIP
+      </a>
+      <div class="nav-pill">
+        <div class="pill-dot"></div>
+        
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-tag">⚡ Novo Atomic — Vips</div>
+    <h1>Comprou <br>Ativou sem burocracia</h1>
+    <p class="hero-sub">Pague pelo PIX, cartão ou boleto e seu VIP é ativado no servidor em menos de 60 segundos — sem precisar falar com admin.</p>
+    <div class="hero-badges">
+      <div class="h-badge">⚡ Ativa automaticamente</div>
+      <div class="h-badge">🔒 Pagamento seguro</div>
+      <div class="h-badge">🎮 Menu propio</div>
+    
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section class="plans" id="plans">
+    <div class="sec-title">Escolha seu plano</div>
+    <div class="sec-sub">Todos os planos com duração de 30 dias. Cancele quando quiser.</div>
+
+    <div class="plans-grid">
+      <!-- PRATA -->
+      <div class="plan s" onclick="selectPlan('silver','R$ 9,90','⚔ PRATA','s','200,205,216',9.90)">
+        <div class="plan-ico">⚔</div>
+        <div class="plan-name">PRATA</div>
+        <div class="plan-dur">SANDBOX • 30 DIAS</div>
+        <div class="plan-price">R$ 9<small>,90/mês</small></div>
+        <ul class="perks">
+          <li>Prefixo [VIP PRATA] no chat</li>
+          <li>Skin exclusiva Prata</li>
+          <li>Cargo VIP no Discord</li>
+        </ul>
+      </div>
+
+      <!-- OURO -->
+      <div class="plan g" onclick="selectPlan('gold','R$ 19,90','⭐ OURO','g','255,208,96',19.90)">
+        <div class="plan-hot">POPULAR</div>
+        <div class="plan-ico">⭐</div>
+        <div class="plan-name">OURO</div>
+        <div class="plan-dur">SANDBOX • 30 DIAS</div>
+        <div class="plan-price">R$ 19<small>,90/mês</small></div>
+        <ul class="perks">
+          <li>Prefixo [VIP OURO] dourado</li>
+          <li>Noclip liberado</li>
+          <li>Spawn de veículo VIP</li>
+          <li>Kit diário de ferramentas</li>
+        </ul>
+      </div>
+
+      <!-- DIAMANTE -->
+      <div class="plan d" onclick="selectPlan('diamond','R$ 34,90','💎 DIAMANTE','d','94,252,255',34.90)">
+        <div class="plan-ico">💎</div>
+        <div class="plan-name">DIAMANTE</div>
+        <div class="plan-dur">SANDBOX • 30 DIAS</div>
+        <div class="plan-price">R$ 34<small>,90/mês</small></div>
+        <ul class="perks">
+          <li>Prefixo [VIP DIAMANTE] neon</li>
+          <li>Limite de props: 500</li>
+          <li>Noclip + Speed boost</li>
+          <li>Physgun: 250 props</li>
+          <li>Trails de partículas</li>
+          <li>Mapa VIP exclusivo</li>
+          <li>Comandos /viptools</li>
+        </ul>
+      </div>
+
+      <!-- MVP -->
+      <div class="plan m" onclick="selectPlan('mvp','R$ 59,90','👑 MVP','m','212,122,255',59.90)">
+        <div class="plan-hot">ELITE</div>
+        <div class="plan-ico">👑</div>
+        <div class="plan-name">MVP</div>
+        <div class="plan-dur">SANDBOX • 30 DIAS</div>
+        <div class="plan-price">R$ 59<small>,90/mês</small></div>
+        <ul class="perks">
+          <li>Limite de props: ILIMITADO</li>
+          <li>Noclip + Godmode </li>
+          <li>Physgun ilimitado</li>
+          <li>Tag do chat PROPIA</li>
+          <li>Suporte prioritário</li>
+          <li>Cargo exclusivo no Discord</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="plans-cta">
+      <button class="btn-main" onclick="goBuy()">
+        <span>🛒</span> COMPRAR AGORA
+      </button>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-icon">⚡</div>
+        <div class="feat-title">Ativação em 60 segundos</div>
+        <div class="feat-desc">Pagamento feito vip na hora</div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🎮</div>
+        <div class="feat-title">Menu F4 no jogo</div>
+        <div class="feat-desc">F4 para ver seu rank, tempo restante e outras coisas.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🔒</div>
+        <div class="feat-title">Pagamento 100% seguro</div>
+        <div class="feat-desc">Processado pelo Mercado Pago. PIX, cartão de crédito e boleto bancário.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🔄</div>
+        <div class="feat-title">Renovação automática</div>
+        <div class="feat-desc">Ao renovar, o sistema soma os dias ao seu VIP atual — nunca perde dias.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKOUT -->
+  <section id="checkout">
+    <div class="sec-title">Finalizar compra</div>
+    <div class="sec-sub">Preencha os dados abaixo para ativar seu VIP.</div>
+
+    <div id="co-form">
+      <div class="co-layout">
+
+        <!-- LEFT -->
+        <div>
+          <!-- Nick -->
+          <div class="box" style="margin-bottom:16px;">
+            <div class="box-h">SEU NICK NO SERVIDOR</div>
+            <label class="fl">nick do gmod</label>
+            <input class="fi" id="nick" placeholder="Ex: Kidzeinho" />
+            <label class="fl">SteamID opicional mais bote por seguranca</label>
+            <input class="fi" id="steamid" placeholder="Ex: STEAM_0:1:12345678" />
+            <div style="font-size:12px;color:var(--dim);">
+              💡 Para ver seu SteamID: abra o console do Gmod e digite <code style="color:var(--or);">status</code>
+            </div>
+          </div>
+
+          <!-- Payment -->
+          <div class="box">
+            <div class="box-h">PAGAMENTO</div>
+
+            <div class="pm-tabs">
+              <button class="pm-tab on" onclick="setPM('pix',this)">⬡ PIX</button>
+              <button class="pm-tab" onclick="setPM('card',this)">💳 CARTÃO</button>
+              <button class="pm-tab" onclick="setPM('boleto',this)">📄 BOLETO</button>
+            </div>
+
+            <!-- PIX -->
+            <div class="pix-block v" id="pix-b">
+              <div class="stripe">📱 Abra seu app do banco → Pix → Copia e Cola → Cole o código abaixo</div>
+              <div class="pix-box">
+                <div class="pix-box-lbl">ESCANEIE OU COPIE O CÓDIGO</div>
+                <!-- QR SVG -->
+                <svg class="qr-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="100" height="100" fill="#111520"/>
+                  <!-- top-left finder -->
+                  <rect x="5" y="5" width="28" height="28" rx="3" fill="none" stroke="#00E5FF" stroke-width="3"/>
+                  <rect x="11" y="11" width="16" height="16" rx="2" fill="#00E5FF"/>
+                  <!-- top-right finder -->
+                  <rect x="67" y="5" width="28" height="28" rx="3" fill="none" stroke="#00E5FF" stroke-width="3"/>
+                  <rect x="73" y="11" width="16" height="16" rx="2" fill="#00E5FF"/>
+                  <!-- bottom-left finder -->
+                  <rect x="5" y="67" width="28" height="28" rx="3" fill="none" stroke="#00E5FF" stroke-width="3"/>
+                  <rect x="11" y="73" width="16" height="16" rx="2" fill="#00E5FF"/>
+                  <!-- data dots -->
+                  <rect x="40" y="5"  width="5" height="5" fill="#00E5FF"/>
+                  <rect x="48" y="5"  width="5" height="5" fill="#00E5FF"/>
+                  <rect x="40" y="13" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="56" y="13" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="40" y="21" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="48" y="21" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="56" y="21" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="5"  y="40" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="13" y="40" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="21" y="40" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="5"  y="48" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="21" y="48" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="5"  y="56" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="13" y="56" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="40" y="40" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="56" y="40" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="40" y="48" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="48" y="48" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="56" y="48" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="40" y="56" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="48" y="56" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="67" y="40" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="75" y="40" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="83" y="40" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="67" y="48" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="75" y="56" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="40" y="67" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="48" y="75" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="56" y="67" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="56" y="83" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="67" y="67" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="75" y="75" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="83" y="67" width="5" height="5" fill="#00E5FF"/>
+                  <rect x="83" y="83" width="5" height="5" fill="#00E5FF"/>
+                </svg>
+                <div class="pix-code" id="pix-code">00020126580014BR.GOV.BCB.PIX0136sandbox-vip@pixkey.com.br5204000053039865802BR5925SANDBOXVIP STORE LTDA6009SAO PAULO62070503***6304BEEF</div>
+              </div>
+              <p class="pix-note">⏱ O código PIX tem validade de 30 minutos</p>
+              <button class="btn-copy" id="copy-btn" onclick="doCopy()">📋 COPIAR CÓDIGO PIX</button>
+              <button class="btn-pix-confirm" onclick="doConfirm()">✅ JÁ REALIZEI O PAGAMENTO</button>
+            </div>
+
+            <!-- CARD -->
+            <div class="card-block" id="card-b">
+              <label class="fl">Número do Cartão</label>
+              <input class="fi" placeholder="0000 0000 0000 0000" maxlength="19" oninput="fmtCard(this)"/>
+              <div class="fi-row">
+                <div><label class="fl">Validade</label><input class="fi" placeholder="MM/AA" maxlength="5"/></div>
+                <div><label class="fl">CVV</label><input class="fi" placeholder="000" maxlength="3"/></div>
+              </div>
+              <label class="fl">Nome no Cartão</label>
+              <input class="fi" placeholder="NOME COMPLETO"/>
+              <label class="fl">CPF do Titular</label>
+              <input class="fi" placeholder="000.000.000-00" maxlength="14"/>
+              <button class="btn-main" style="width:100%;justify-content:center;" onclick="doConfirm()">💳 PAGAR AGORA</button>
+            </div>
+
+            <!-- BOLETO -->
+            <div class="boleto-block" id="boleto-b">
+              <div class="stripe">📄 Boleto bancário — compensação em até 3 dias úteis. VIP ativado após confirmação.</div>
+              <label class="fl">CPF</label>
+              <input class="fi" placeholder="000.000.000-00" maxlength="14"/>
+              <label class="fl">E-mail para receber o boleto</label>
+              <input class="fi" placeholder="seu@email.com" type="email"/>
+              <button class="btn-main" style="width:100%;justify-content:center;" onclick="doConfirm()">📄 GERAR BOLETO</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUMMARY -->
+        <div>
+          <div class="box" style="position:sticky;top:80px;">
+            <div class="box-h">RESUMO DO PEDIDO</div>
+
+            <div id="sum-empty" style="text-align:center;padding:20px;color:var(--dim);font-size:13px;">
+              Nenhum plano selecionado
+            </div>
+
+            <div id="sum-content" style="display:none;">
+              <div class="sum-plan" id="sum-plan-box">
+                <div class="sum-plan-name" id="sum-name">—</div>
+                <div class="sum-plan-dur">30 dias de acesso</div>
+                <div class="sum-plan-price" id="sum-price">—</div>
+              </div>
+              <div class="sum-line"><span>Plano</span><span id="s-r-name">—</span></div>
+              <div class="sum-line"><span>Duração</span><span>30 dias</span></div>
+              <div class="sum-line"><span>Desconto</span><span style="color:var(--green);">R$ 0,00</span></div>
+              <div class="divhr"></div>
+              <div class="sum-total"><span>TOTAL</span><span id="s-total">—</span></div>
+            </div>
+
+            <div class="divhr"></div>
+            <div class="auto-badge">
+              <div class="pill-dot"></div>
+              ATIVAÇÃO AUTOMÁTICA EM ~60s
+            </div>
+
+            <div style="font-size:12px;color:var(--dim);line-height:2;">
+              ✔ VIP ativo após confirmação<br>
+              ✔ Sem necessidade de contato<br>
+              ✔ Menu F4 in-game incluído<br>
+              ✔ Suporte 24h no Discord
+            </div>
+
+            <div class="divhr"></div>
+            <div style="text-align:center;font-size:11px;color:var(--dim);">
+              🔒 Pagamento processado pelo<br>
+              <strong style="color:var(--or);">Mercado Pago</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div id="success">
+      <div class="suc-ring">✓</div>
+      <div class="suc-h">VIP ATIVADO!</div>
+      <p class="suc-p">Seu cargo VIP foi enviado para o servidor e será ativado em instantes. Pode entrar agora!</p>
+
+      <div class="suc-card">
+        <div class="suc-rank" id="suc-rank">⭐ OURO</div>
+        <div class="suc-nick" id="suc-nick">xX_Sniper_Xx</div>
+      </div>
+
+      <br>
+      <div class="cmd-box">
+        <span style="color:var(--dim);">console › </span>
+        <span>ulx adduser "<span id="cmd-nick">nick</span>" vip</span>
+      </div>
+
+      <div class="prog"><div class="prog-fill"></div></div>
+      <div class="act-lbl">⚡ EXECUTANDO NO SERVIDOR...</div>
+
+      <button class="btn-outline" onclick="reset()">← VOLTAR AOS PLANOS</button>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+        
+    Novo atomic &nbsp;•&nbsp; © 2026
+  </div>
+</footer>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────────
+let sel = null;
+let pm  = 'pix';
+let purchased = JSON.parse(localStorage.getItem('sbvip_orders') || '[]');
+
+const PLANS = {
+  silver:  {label:'⚔ PRATA',   cls:'s', cr:'200,205,216', price:'R$ 9,90',  num:9.90 },
+  gold:    {label:'⭐ OURO',    cls:'g', cr:'255,208,96',  price:'R$ 19,90', num:19.90},
+  diamond: {label:'💎 DIAMANTE',cls:'d', cr:'94,252,255',  price:'R$ 34,90', num:34.90},
+  mvp:     {label:'👑 SUPER',     cls:'m', cr:'212,122,255', price:'R$ 59,90', num:59.90},
+};
+
+// ─── PLAN SELECT ─────────────────────────────────────────────
+function selectPlan(key, price, label, cls, cr, num) {
+  document.querySelectorAll('.plan').forEach(p => p.classList.remove('sel'));
+  document.querySelector('.plan.'+cls).classList.add('sel');
+  sel = { key, price, label, cls, cr, num };
+  refreshSummary();
+}
+
+function refreshSummary() {
+  if (!sel) {
+    document.getElementById('sum-empty').style.display = 'block';
+    document.getElementById('sum-content').style.display = 'none';
+  } else {
+    document.getElementById('sum-empty').style.display = 'none';
+    document.getElementById('sum-content').style.display = 'block';
+    const box = document.getElementById('sum-plan-box');
+    box.style.setProperty('--spcr', sel.cr);
+    document.getElementById('sum-name').textContent  = sel.label;
+    document.getElementById('sum-price').textContent = sel.price;
+    document.getElementById('s-r-name').textContent  = sel.label;
+    document.getElementById('s-total').textContent   = sel.price;
+  }
+}
+
+// ─── BUY FLOW ────────────────────────────────────────────────
+function goBuy() {
+  document.getElementById('checkout').classList.add('show');
+  document.getElementById('checkout').scrollIntoView({behavior:'smooth', block:'start'});
+  refreshSummary();
+}
+
+function setPM(method, btn) {
+  pm = method;
+  document.querySelectorAll('.pm-tab').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  ['pix-b','card-b','boleto-b'].forEach(id => {
+    document.getElementById(id).classList.remove('v');
+  });
+  const map = {pix:'pix-b', card:'card-b', boleto:'boleto-b'};
+  document.getElementById(map[method]).classList.add('v');
+}
+
+function doCopy() {
+  const code = document.getElementById('pix-code').textContent;
+  navigator.clipboard.writeText(code).catch(()=>{});
+  const btn = document.getElementById('copy-btn');
+  btn.textContent = '✓ Copiado';
+  setTimeout(()=>btn.textContent='📋 copiar codigo pix', 2000);
+}
+
+function fmtCard(el) {
+  let v = el.value.replace(/\D/g,'').replace(/(\d{4})(?=\d)/g,'$1 ');
+  el.value = v;
+}
+
+function doConfirm() {
+  const nick = document.getElementById('nick').value.trim();
+  if (!nick) { alert('⚠ Teu nick :exemplo kid bengalao'); return; }
+  if (!sel) { alert('⚠ escolha seu plano'); return; }
+
+  // Save locally
+  const order = {
+    nick,
+    steamid: document.getElementById('steamid').value.trim(),
+    planKey: sel.key,
+    planLabel: sel.label,
+    price: sel.price,
+    num: sel.num,
+    date: new Date().toLocaleDateString('pt-BR'),
+    expiry: new Date(Date.now()+30*24*60*60*1000).toLocaleDateString('pt-BR'),
+  };
+  purchased.push(order);
+  try { localStorage.setItem('sbvip_orders', JSON.stringify(purchased)); } catch(e) {}
+
+  // Show success
+  document.getElementById('co-form').style.display = 'none';
+  document.getElementById('suc-rank').textContent = sel.label;
+  document.getElementById('suc-nick').textContent = nick;
+  document.getElementById('cmd-nick').textContent = nick;
+  document.getElementById('success').classList.add('show');
+  document.getElementById('success').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function reset() {
+  sel = null;
+  document.getElementById('co-form').style.display = 'block';
+  document.getElementById('success').classList.remove('show');
+  document.getElementById('checkout').classList.remove('show');
+  document.getElementById('nick').value = '';
+  document.getElementById('steamid').value = '';
+  document.querySelectorAll('.plan').forEach(p => p.classList.remove('sel'));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ─── MISC ────────────────────────────────────────────────────
+setInterval(()=>{
+  const n = 42 + Math.floor(Math.random()*18);
+  document.getElementById('online-count').textContent = n+'/64';
+}, 9000);
+</script>
+</body>
+</html>
