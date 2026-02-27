@@ -5,7 +5,7 @@
 //  Recebe webhook do Mercado Pago e fila VIPs para ativar
 // ============================================================
 
-define('SECRET_KEY', 'MUDE_ESTA_CHAVE_SECRETA_123'); // MESMA DO sv_vip.lua
+define('SECRET_KEY', 'novoatomic0306'); // MESMA DO sv_vip.lua
 define('DB_FILE',    __DIR__ . '/vip_queue.json');
 define('MP_TOKEN',   'TEST-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'); // seu token MP
 
